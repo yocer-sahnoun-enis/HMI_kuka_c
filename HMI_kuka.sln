@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36301.6
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HMI_kuka", "HMI_kuka\HMI_kuka.csproj", "{E463F17E-EB52-063A-9E75-58F87A501043}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HMI_kuka.Core", "HMI_kuka.Core\HMI_kuka.Core.csproj", "{A0376626-85E3-90AD-677B-1E5502C42E0E}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "testKuka", "testKuka\testKuka.csproj", "{B57E8926-A996-47F9-B3C5-B64AE4DECFDB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E463F17E-EB52-063A-9E75-58F87A501043}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E463F17E-EB52-063A-9E75-58F87A501043}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E463F17E-EB52-063A-9E75-58F87A501043}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E463F17E-EB52-063A-9E75-58F87A501043}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A0376626-85E3-90AD-677B-1E5502C42E0E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A0376626-85E3-90AD-677B-1E5502C42E0E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A0376626-85E3-90AD-677B-1E5502C42E0E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A0376626-85E3-90AD-677B-1E5502C42E0E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B57E8926-A996-47F9-B3C5-B64AE4DECFDB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B57E8926-A996-47F9-B3C5-B64AE4DECFDB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B57E8926-A996-47F9-B3C5-B64AE4DECFDB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B57E8926-A996-47F9-B3C5-B64AE4DECFDB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C2BD7887-C25F-4BD9-8CC1-CB5C9D1C0228}
+	EndGlobalSection
+EndGlobal

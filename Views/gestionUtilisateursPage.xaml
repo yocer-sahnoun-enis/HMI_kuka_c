@@ -1,0 +1,365 @@
+﻿<Page
+    x:Class="HMI_kuka.Views.gestionUtilisateursPage"
+    Style="{DynamicResource MahApps.Styles.Page}"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:properties="clr-namespace:HMI_kuka.Properties"
+    mc:Ignorable="d"
+    d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Page.Resources>
+        <!-- Style moderne pour tous les boutons -->
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4b6285"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Padding" Value="20,5"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6984a3"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2c3f66"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style pour boutons œil modernes -->
+        <Style x:Key="ModernEyeButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="55"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#F0F0F0"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#999999"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E0E0E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LargeTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="LargeTextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="LargeComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Formulaire CRUD Utilisateur agrandi -->
+        <Border Grid.Row="0" Padding="30" Background="#F8F9FA" CornerRadius="12" BorderBrush="#DEE2E6" BorderThickness="2" Margin="0,0,0,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="25"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="30"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Titre agrandi -->
+                <TextBlock Grid.Row="0" Grid.ColumnSpan="9" Text="GESTION DES UTILISATEURS" 
+                         FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+                <!-- Ligne 1 : Matricule et Rôle -->
+                <TextBlock Grid.Row="2" Grid.Column="0" Text="Matricule :" Style="{StaticResource LargeTextBlockStyle}" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="2" Grid.Column="2" Text="{Binding Matricule, UpdateSourceTrigger=PropertyChanged}" 
+                       Style="{StaticResource LargeTextBoxStyle}"/>
+
+                <TextBlock Grid.Row="2" Grid.Column="4" Text="Rôle :" Style="{StaticResource LargeTextBlockStyle}" FontWeight="SemiBold"/>
+                <ComboBox Grid.Row="2" Grid.Column="6" SelectedItem="{Binding Role, UpdateSourceTrigger=PropertyChanged}"
+                          ItemsSource="{Binding Roles}" Style="{StaticResource LargeComboBoxStyle}"/>
+
+                <!-- Ligne 2 : Prénom et Nom -->
+                <TextBlock Grid.Row="4" Grid.Column="0" Text="Prénom :" Style="{StaticResource LargeTextBlockStyle}" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="4" Grid.Column="2" Text="{Binding Prenom, UpdateSourceTrigger=PropertyChanged}" 
+                       Style="{StaticResource LargeTextBoxStyle}"/>
+
+                <TextBlock Grid.Row="4" Grid.Column="4" Text="Nom :" Style="{StaticResource LargeTextBlockStyle}" FontWeight="SemiBold"/>
+                <TextBox Grid.Row="4" Grid.Column="6" Text="{Binding Nom, UpdateSourceTrigger=PropertyChanged}" 
+                       Style="{StaticResource LargeTextBoxStyle}"/>
+
+                <!-- Ligne 3 : Mot de passe et Confirmation -->
+                <TextBlock Grid.Row="6" Grid.Column="0" Text="Mot de passe :" Style="{StaticResource LargeTextBlockStyle}" FontWeight="SemiBold"/>
+                <Grid Grid.Row="6" Grid.Column="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <PasswordBox Grid.Column="0" 
+                                 x:Name="PasswordBoxMotDePasse"
+                                 PasswordChar="•"
+                                 FontSize="18"
+                                 Height="45"
+                                 Padding="10"
+                                 VerticalAlignment="Center"
+                                 VerticalContentAlignment="Center"/>
+
+                    <TextBox Grid.Column="0" 
+                             x:Name="TextBoxMotDePasse"
+                             Visibility="Collapsed"
+                             Style="{StaticResource LargeTextBoxStyle}"
+                             TextChanged="TextBoxMotDePasse_TextChanged"/>
+
+                    <Button Grid.Column="1" 
+                            Content="👁" 
+                            Style="{StaticResource ModernEyeButtonStyle}"
+                            Click="ToggleMotDePasseVisibility"/>
+                </Grid>
+
+                <TextBlock Grid.Row="6" Grid.Column="4" Text="Confirmation :" Style="{StaticResource LargeTextBlockStyle}" FontWeight="SemiBold"/>
+                <Grid Grid.Row="6" Grid.Column="6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <PasswordBox Grid.Column="0" 
+                                 x:Name="PasswordBoxConfirmation"
+                                 PasswordChar="•"
+                                 FontSize="18"
+                                 Height="45"
+                                 Padding="10"
+                                 VerticalAlignment="Center"
+                                 VerticalContentAlignment="Center"/>
+
+                    <TextBox Grid.Column="0" 
+                             x:Name="TextBoxConfirmation"
+                             Visibility="Collapsed"
+                             Style="{StaticResource LargeTextBoxStyle}"
+                             TextChanged="TextBoxConfirmation_TextChanged"/>
+
+                    <Button Grid.Column="1" 
+                            Content="👁" 
+                            Style="{StaticResource ModernEyeButtonStyle}"
+                            Click="ToggleConfirmationVisibility"/>
+                </Grid>
+
+                <!-- Message d'erreur agrandi -->
+                <TextBlock Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="7" 
+                         Text="{Binding MessageErreur}"
+                         Foreground="Red" 
+                         FontWeight="Bold" 
+                         FontSize="18"
+                         VerticalAlignment="Center"
+                         TextWrapping="Wrap"
+                         Visibility="{Binding MessageErreur, Converter={StaticResource StringToVisibilityConverter}}"/>
+
+                <!-- Boutons modernes -->
+                <StackPanel Grid.Row="2" Grid.RowSpan="8" Grid.Column="8" Orientation="Vertical" VerticalAlignment="Center">
+                    <Button Content="AJOUTER" 
+                            Command="{Binding AjouterUtilisateurCommand}" 
+                            Style="{StaticResource ModernButtonStyle}"
+                            Background="#4CAF50"/>
+                    <Button Content="MODIFIER" 
+                            Command="{Binding ModifierUtilisateurCommand}" 
+                            Style="{StaticResource ModernButtonStyle}"
+                            Background="#2196F3"/>
+                    <Button Content="SUPPRIMER" 
+                            Command="{Binding SupprimerUtilisateurCommand}" 
+                            Style="{StaticResource ModernButtonStyle}"
+                            Background="#F44336"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Liste des utilisateurs agrandie -->
+        <DataGrid Grid.Row="2" 
+                  ItemsSource="{Binding Utilisateurs}" 
+                  SelectedItem="{Binding UtilisateurSelectionne}" 
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False" 
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  HorizontalScrollBarVisibility="Auto"
+                  FontSize="18"
+                  RowHeight="50">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Matricule" 
+                                    Binding="{Binding Matricule}" 
+                                    Width="*" 
+                                    MinWidth="150">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Nom" 
+                                    Binding="{Binding Nom}" 
+                                    Width="*" 
+                                    MinWidth="200">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Prénom" 
+                                    Binding="{Binding Prenom}" 
+                                    Width="*" 
+                                    MinWidth="200">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Rôle" 
+                                    Binding="{Binding Role}" 
+                                    Width="200">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Height" Value="50"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#E6F3FF"/>
+                            <Setter Property="BorderBrush" Value="#0078D4"/>
+                            <Setter Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#F5F5F5"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+    </Grid>
+</Page>

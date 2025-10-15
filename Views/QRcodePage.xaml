@@ -1,0 +1,142 @@
+﻿<Page
+    x:Class="HMI_kuka.Views.QRcodePage"
+    Style="{DynamicResource MahApps.Styles.Page}"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:properties="clr-namespace:HMI_kuka.Properties"
+    mc:Ignorable="d"
+    d:DesignHeight="800" d:DesignWidth="1200"
+    Background="{DynamicResource MahApps.Brushes.ThemeBackground}">
+
+    <Page.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4b6285"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Padding" Value="20,5"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6984a3"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2c3f66"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête agrandi -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,40" VerticalAlignment="Center">
+            <Image Source="\Images\sopaltec logo.png" Width="500" Height="280" Margin="0,0,40,0"/>
+            <TextBlock Text="À PROPOS DE SOPALTEC" 
+                       FontSize="32" 
+                       Margin="100,0,0,5"
+                       FontWeight="Bold" 
+                       VerticalAlignment="Center"
+                       Foreground="{DynamicResource MahApps.Brushes.ThemeForeground}"/>
+        </StackPanel>
+
+        <!-- Contenu principal agrandi -->
+        <Grid Grid.Row="1" Margin="0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Description agrandie -->
+            <StackPanel Grid.Column="0" Margin="0,0,50,0" VerticalAlignment="Center">
+                <Border Background="{DynamicResource MahApps.Brushes.Control.Background}" 
+                        CornerRadius="12" 
+                        Padding="30"
+                        BorderThickness="2"
+                        BorderBrush="{DynamicResource MahApps.Brushes.Accent}">
+                    <TextBlock Text="SOPALTEC est créée en 2019, pour gérer la Conception et la fabrication d'équipements industriels. Aujourd'hui, elle concentre son activité pour les besoins du Groupe SOPAL, en terme de remise à neuf et de fabrication d'équipements indispensables à la production et rentrant dans le cadre de son savoir-faire. Son activité est appelée à s'étendre en dehors de l'enceinte du Groupe SOPAL" 
+                               TextWrapping="Wrap" 
+                               FontSize="22" 
+                               TextAlignment="Justify"
+                               LineHeight="28"
+                               Foreground="{DynamicResource MahApps.Brushes.Text}"/>
+                </Border>
+            </StackPanel>
+
+            <!-- Séparateur agrandi -->
+            <Rectangle Grid.Column="1" 
+                       Width="3" 
+                       Fill="{DynamicResource MahApps.Brushes.Accent}" 
+                       Margin="40,50"
+                       VerticalAlignment="Stretch"/>
+
+            <!-- QR Code agrandi -->
+            <StackPanel Grid.Column="2" Margin="50,0,0,0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Border Background="White" 
+                        CornerRadius="12" 
+                        Padding="25"
+                        BorderThickness="2"
+                        BorderBrush="{DynamicResource MahApps.Brushes.Accent}">
+                    <StackPanel>
+                        <TextBlock Text="SCANNEZ LE QR CODE" 
+                                   FontSize="20" 
+                                   FontWeight="Bold" 
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,20"
+                                   Foreground="{DynamicResource MahApps.Brushes.Text}"/>
+                        <Image Source="\Images\qrcode.png" 
+                               Width="350" 
+                               Height="350" 
+                               HorizontalAlignment="Center"/>
+                        <TextBlock Text="Pour plus d'informations" 
+                                   FontSize="16" 
+                                   FontStyle="Italic"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,20,0,0"
+                                   Foreground="{DynamicResource MahApps.Brushes.Text}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+
+        <!-- Bouton Retour moderne -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,30,0,0">
+            <Button Content="RETOUR" 
+                    Style="{StaticResource ModernButtonStyle}"
+                    Width="180" 
+                    Height="60" 
+                    FontSize="20" 
+                    FontWeight="Bold"
+                    Background="#0078D4"
+                    x:Name="BackButton"  
+                    Click="BackButton_Click" 
+                    Command="{Binding GoBackCommand}"/>
+        </StackPanel>
+    </Grid>
+</Page>

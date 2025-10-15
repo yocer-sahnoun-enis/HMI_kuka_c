@@ -1,0 +1,159 @@
+﻿<Window x:Class="HMI_kuka.Views.MessageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:HMI_kuka.Views"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="Alerte de Connexion" 
+        Height="500" 
+        Width="900"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <!-- Style pour les boutons -->
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#F44336"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="65"/>
+            <Setter Property="Width" Value="250"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="8"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FF6666"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#CC0000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- Fond avec effet d'ombre portée -->
+    <Border Background="White" 
+            CornerRadius="15"
+            Margin="10"
+            BorderThickness="2"
+            BorderBrush="#F44336">
+        <Border.Effect>
+            <DropShadowEffect ShadowDepth="0" 
+                              Color="#CC0000" 
+                              Opacity="0.3" 
+                              BlurRadius="20"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- En-tête avec dégradé -->
+            <Border Grid.Row="0" 
+                    Background="#F44336" 
+                    CornerRadius="13,13,0,0"
+                    Height="80">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Icône d'alerte -->
+                    <TextBlock Grid.Column="0"
+                               Text="⚠" 
+                               FontSize="36"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               Margin="20,0,10,0"/>
+
+                    <!-- Titre -->
+                    <TextBlock Grid.Column="1"
+                               Text="ALERTE " 
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               VerticalAlignment="Center"
+                               HorizontalAlignment="Left"/>
+                </Grid>
+            </Border>
+
+            <!-- Zone de message avec fond subtil -->
+            <Border Grid.Row="1" 
+                    Background="#FFF5F5"
+                    Margin="15"
+                    CornerRadius="8"
+                    BorderThickness="1"
+                    BorderBrush="#FFE0E0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto"
+                              Padding="10">
+                    <TextBlock Text="{Binding Message}"
+                               FontSize="22"
+                               TextWrapping="Wrap"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"
+                               TextAlignment="Center"
+                               LineHeight="30"
+                               Foreground="#333333"/>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Boutons avec espacement amélioré -->
+            <StackPanel Grid.Row="2"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Margin="0,20,0,40">
+
+                <!-- Bouton Voir toutes les alertes -->
+                <Button Content="VOIR TOUTES LES ALERTES"
+                        Style="{StaticResource ModernButtonStyle}"
+                        Click="GoToAlarmes_Click"
+                        Margin="40,0,0,0"/>
+
+                <!-- Bouton Fermer -->
+                <Button Content="FERMER"
+                        Style="{StaticResource ModernButtonStyle}"
+                        Background="#666666"
+                        Click="Close_Click"
+                        Margin="40,0,0,0">
+                    <Button.Resources>
+                        <Style TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#888888"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#555555"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</Window>

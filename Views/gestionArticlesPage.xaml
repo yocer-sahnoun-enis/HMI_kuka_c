@@ -1,0 +1,330 @@
+﻿<Page
+    x:Class="HMI_kuka.Views.gestionArticlesPage"
+    Style="{DynamicResource MahApps.Styles.Page}"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:properties="clr-namespace:HMI_kuka.Properties"
+    mc:Ignorable="d"
+    d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Page.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4b6285"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Padding" Value="20,5"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6984a3"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2c3f66"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="LargeTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="LargeTextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="LargeDatePickerStyle" TargetType="DatePicker">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="Height" Value="45"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid Margin="40">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Formulaire pour ajouter/modifier un article agrandi -->
+        <Border Grid.Row="0" 
+                Background="#F8F9FA" 
+                CornerRadius="12" 
+                Padding="25" 
+                BorderBrush="#DEE2E6" 
+                BorderThickness="2"
+                Margin="0,0,0,30">
+            <StackPanel>
+                <TextBlock Text="GESTION DES ARTICLES" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           Margin="0,0,0,20"
+                           HorizontalAlignment="Center"/>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="30"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Ligne 1 -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" 
+                               Text="ID:" 
+                               Style="{StaticResource LargeTextBlockStyle}" 
+                               FontWeight="SemiBold"/>
+                    <TextBox Grid.Row="0" Grid.Column="2" 
+                             x:Name="ArticleIdTextBox" 
+                             IsReadOnly="True" 
+                             Style="{StaticResource LargeTextBoxStyle}"/>
+
+                    <TextBlock Grid.Row="0" Grid.Column="4" 
+                               Text="Numéro d'article:" 
+                               Style="{StaticResource LargeTextBlockStyle}" 
+                               FontWeight="SemiBold"/>
+                    <TextBox Grid.Row="0" Grid.Column="6" 
+                             x:Name="NumArticleTextBox" 
+                             Style="{StaticResource LargeTextBoxStyle}"
+                             Text="{Binding NumArticle, UpdateSourceTrigger=PropertyChanged}"/>
+
+                    <!-- Ligne 2 -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" 
+                               Text="Nom Article:" 
+                               Style="{StaticResource LargeTextBlockStyle}" 
+                               FontWeight="SemiBold"/>
+                    <TextBox Grid.Row="2" Grid.Column="2" 
+                             x:Name="ArticleNameTextBox" 
+                             Style="{StaticResource LargeTextBoxStyle}"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="4" 
+                               Text="Quantité:" 
+                               Style="{StaticResource LargeTextBlockStyle}" 
+                               FontWeight="SemiBold"/>
+                    <TextBox Grid.Row="2" Grid.Column="6" 
+                             x:Name="ArticleQuantityTextBox" 
+                             Style="{StaticResource LargeTextBoxStyle}"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="8" 
+                               Text="Dernière modif:" 
+                               Style="{StaticResource LargeTextBlockStyle}" 
+                               FontWeight="SemiBold"/>
+                    <DatePicker Grid.Row="2" Grid.Column="10" 
+                                x:Name="ArticleDatePicker" 
+                                IsEnabled="False" 
+                                Style="{StaticResource LargeDatePickerStyle}"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Champ de recherche agrandi -->
+        <Border Grid.Row="1" 
+                Background="#F5F5F5" 
+                CornerRadius="8" 
+                Padding="15" 
+                Margin="0,0,0,20">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Rechercher par nom:" 
+                           Style="{StaticResource LargeTextBlockStyle}"
+                           FontWeight="SemiBold" 
+                           Margin="0,0,15,0" 
+                           VerticalAlignment="Center"/>
+                <TextBox x:Name="SearchTextBox" 
+                         Width="300" 
+                         Style="{StaticResource LargeTextBoxStyle}"
+                         Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Liste des articles agrandie -->
+        <DataGrid Grid.Row="2" 
+                  x:Name="ArticlesDataGrid" 
+                  AutoGenerateColumns="False" 
+                  Margin="0,0,0,20" 
+                  CanUserAddRows="False"
+                  ItemsSource="{Binding ArticlesView}"
+                  FontSize="18"
+                  RowHeight="50">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Num Article" 
+                                    Binding="{Binding NumArticle}" 
+                                    IsReadOnly="True" 
+                                    Width="150">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Nom Article" 
+                                    Binding="{Binding Name}" 
+                                    Width="*">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Quantité" 
+                                    Binding="{Binding Quantity}" 
+                                    Width="120">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+
+                <DataGridTextColumn Header="Dernière modification" 
+                                    Binding="{Binding DateModification, StringFormat=dd/MM/yyyy HH:mm}" 
+                                    IsReadOnly="True" 
+                                    Width="250">
+                    <DataGridTextColumn.HeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                            <Setter Property="Height" Value="50"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="Background" Value="#0078D4"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Style>
+                    </DataGridTextColumn.HeaderStyle>
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="FontSize" Value="18"/>
+                            <Setter Property="Padding" Value="10"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>
+            </DataGrid.Columns>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Height" Value="50"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#E6F3FF"/>
+                            <Setter Property="BorderBrush" Value="#0078D4"/>
+                            <Setter Property="BorderThickness" Value="2"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Background" Value="#F5F5F5"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+
+        <!-- Boutons CRUD modernes -->
+        <Border Grid.Row="3" 
+                Background="#F5F5F5" 
+                CornerRadius="12" 
+                Padding="20">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <!-- Bouton Ajouter -->
+                <Button x:Name="BoutonAjouter" 
+                        Content="AJOUTER" 
+                        Style="{StaticResource ModernButtonStyle}"
+                        Background="#4CAF50" 
+                        Foreground="White"
+                        Command="{Binding CommandeAjouter}"/>
+
+                <!-- Bouton Modifier -->
+                <Button x:Name="BoutonModifier" 
+                        Content="MODIFIER" 
+                        Style="{StaticResource ModernButtonStyle}"
+                        Background="#2196F3" 
+                        Foreground="White"
+                        Margin="20,0"
+                        Command="{Binding CommandeModifier}"/>
+
+                <!-- Bouton Supprimer -->
+                <Button x:Name="BoutonSupprimer" 
+                        Content="SUPPRIMER" 
+                        Style="{StaticResource ModernButtonStyle}"
+                        Background="#F44336" 
+                        Foreground="White"
+                        Command="{Binding CommandeSupprimer}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

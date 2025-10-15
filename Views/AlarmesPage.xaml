@@ -1,0 +1,306 @@
+﻿<Page
+    x:Class="HMI_kuka.Views.AlarmesPage"
+    Style="{DynamicResource MahApps.Styles.Page}"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    mc:Ignorable="d"
+    d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Page.Resources>
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4b6285"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Padding" Value="20,5"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6984a3"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2c3f66"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        
+        <Style x:Key="LargeTextBlockStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="HeaderTextStyle" TargetType="TextBlock" BasedOn="{StaticResource LargeTextBlockStyle}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Titre agrandi -->
+        <TextBlock
+            Style="{StaticResource PageTitleStyle}"
+            Margin="40,20,0,20"
+            FontSize="32"
+            Text="ALARMES" />
+
+        <Grid Grid.Row="1" Margin="40,20,40,20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="60"/>
+            </Grid.RowDefinitions>
+
+            <!-- Barre de filtres agrandie -->
+            <Border Grid.Row="0" 
+                    Background="#F5F5F5" 
+                    CornerRadius="12" 
+                    Padding="20,15"
+                    Margin="0,0,0,20">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                    <TextBlock Text="Date sélectionnée :" 
+                               Style="{StaticResource LargeTextBlockStyle}"
+                               Margin="0,0,15,0"
+                               FontWeight="SemiBold"/>
+                    <DatePicker SelectedDate="{Binding SelectedDate}" 
+                                Width="180" 
+                                Height="45"
+                                FontSize="18"
+                                Margin="0,0,25,0"/>
+                    <Button Content="APPLIQUER LE FILTRE" 
+                            Command="{Binding ApplyFilterCommand}" 
+                            Style="{StaticResource ModernButtonStyle}"
+                            Background="#0078D4"
+                            Foreground="White"
+                            Height="60"
+                            Width="200"
+                            Margin="0,0,15,0"/>
+                    <Button Content="TOUTES LES ALARMES" 
+                            Command="{Binding ClearFilterCommand}"
+                            Style="{StaticResource ModernButtonStyle}"
+                            Background="#666666"
+                            Height="60"
+                            Width="200"
+                            Foreground="White"/>
+                </StackPanel>
+            </Border>
+
+            <!-- En-tête du tableau agrandi -->
+            <Grid Grid.Row="1" Background="#0078D4" Height="50">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="80"/>
+                    <ColumnDefinition Width="200"/>
+                    <ColumnDefinition Width="300"/>
+                    <ColumnDefinition Width="400"/>
+                    <ColumnDefinition Width="150"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="ID" Style="{StaticResource HeaderTextStyle}" HorizontalAlignment="Center"/>
+                <TextBlock Grid.Column="1" Text="TEMPS" Style="{StaticResource HeaderTextStyle}" Margin="15,0"/>
+                <TextBlock Grid.Column="2" Text="MESSAGE" Style="{StaticResource HeaderTextStyle}" Margin="15,0"/>
+                <TextBlock Grid.Column="3" Text="DESCRIPTION" Style="{StaticResource HeaderTextStyle}" Margin="15,0"/>
+                <TextBlock Grid.Column="4" Text="SOURCE" Style="{StaticResource HeaderTextStyle}" HorizontalAlignment="Center"/>
+            </Grid>
+
+            <!-- Liste des alarmes agrandie -->
+            <ListView Grid.Row="2" 
+                      ItemsSource="{Binding Alarmes}" 
+                      Background="White"
+                      BorderThickness="0,0,0,1"
+                      BorderBrush="#E0E0E0"
+                      SelectedItem="{Binding AlarmeSelectionnee, Mode=TwoWay}"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Height="50" Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80"/>
+                                <ColumnDefinition Width="200"/>
+                                <ColumnDefinition Width="300"/>
+                                <ColumnDefinition Width="400"/>
+                                <ColumnDefinition Width="150"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding Id}" Style="{StaticResource LargeTextBlockStyle}" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Temps, StringFormat='dd/MM/yyyy HH:mm:ss'}" Style="{StaticResource LargeTextBlockStyle}" Margin="15,0"/>
+                            <TextBlock Grid.Column="2" Text="{Binding Message}" Style="{StaticResource LargeTextBlockStyle}" Margin="15,0" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Grid.Column="3" Text="{Binding Description}" Style="{StaticResource LargeTextBlockStyle}" Margin="15,0" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Grid.Column="4" Text="{Binding Source}" Style="{StaticResource LargeTextBlockStyle}" HorizontalAlignment="Center"/>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                        <Setter Property="BorderBrush" Value="#F0F0F0"/>
+                        <Setter Property="Padding" Value="0"/>
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="FontSize" Value="18"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter Property="Background" Value="#E6F3FF"/>
+                                <Setter Property="BorderBrush" Value="#0078D4"/>
+                                <Setter Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F8F8F8"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+
+            <!-- Pagination agrandie -->
+            <Border Grid.Row="3" 
+                    Background="#F5F5F5" 
+                    CornerRadius="0,0,12,12"
+                    Padding="0,10">
+                <Grid VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,20,0">
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="&lt; PRÉCÉDENT" 
+                                Height="40"
+                                Width="120"
+                                Command="{Binding GoToPreviousPageCommand}"
+                                Style="{StaticResource ModernButtonStyle}"
+                                Background="#666666"
+                                Margin="0,0,20,0"/>
+                        <TextBlock Style="{StaticResource LargeTextBlockStyle}" Margin="10,0" FontWeight="SemiBold">
+                            <Run Text="Page"/>
+                            <Run Text="{Binding CurrentPage}"/>
+                            <Run Text="sur"/>
+                            <Run Text="{Binding TotalPages}"/>
+                        </TextBlock>
+                        <Button Content="SUIVANT &gt;" 
+                                Command="{Binding GoToNextPageCommand}" 
+                                Style="{StaticResource ModernButtonStyle}"
+                                Height="40"
+                                Width="120"
+                                Background="#0078D4"
+                                Margin="20,0,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Panneau de détails de l'alarme agrandi -->
+        <Border Grid.Row="1" 
+                Background="#CC000000" 
+                Panel.ZIndex="1000"
+                Visibility="{Binding DetailsVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+
+            <Border HorizontalAlignment="Center" 
+                    VerticalAlignment="Center" 
+                    Background="White" 
+                    Padding="30" 
+                    BorderBrush="#0078D4" 
+                    BorderThickness="3" 
+                    CornerRadius="12"
+                    Width="700"
+                    MaxHeight="600">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- En-tête agrandi -->
+                    <TextBlock Grid.Row="0" 
+                               Text="DÉTAILS DE L'ALARME" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,25"
+                               Foreground="#0078D4"/>
+
+                    <!-- Contenu des détails agrandi -->
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="5">
+                        <StackPanel>
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="ID:" Style="{StaticResource LargeTextBlockStyle}" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AlarmeSelectionnee.Id}" Style="{StaticResource LargeTextBlockStyle}"/>
+                            </Grid>
+
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Date/Heure:" Style="{StaticResource LargeTextBlockStyle}" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AlarmeSelectionnee.Temps, StringFormat='dd/MM/yyyy HH:mm:ss'}" Style="{StaticResource LargeTextBlockStyle}"/>
+                            </Grid>
+
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Message:" Style="{StaticResource LargeTextBlockStyle}" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AlarmeSelectionnee.Message}" Style="{StaticResource LargeTextBlockStyle}" TextWrapping="Wrap"/>
+                            </Grid>
+
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Description:" Style="{StaticResource LargeTextBlockStyle}" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AlarmeSelectionnee.Description}" Style="{StaticResource LargeTextBlockStyle}" TextWrapping="Wrap"/>
+                            </Grid>
+
+                            <Grid Margin="0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="150"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="Source:" Style="{StaticResource LargeTextBlockStyle}" FontWeight="Bold"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AlarmeSelectionnee.Source}" Style="{StaticResource LargeTextBlockStyle}"/>
+                            </Grid>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <!-- Bouton de fermeture moderne -->
+                    <Button Grid.Row="2" 
+                            Content="FERMER" 
+                            Command="{Binding HideDetailsCommand}" 
+                            HorizontalAlignment="Right" 
+                            Margin="0,20,0,0"
+                            Width="140"
+                            Height="50"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Style="{StaticResource ModernButtonStyle}"
+                            Background="#666666"
+                            Foreground="White"/>
+                </Grid>
+            </Border>
+        </Border>
+
+    </Grid>
+</Page>

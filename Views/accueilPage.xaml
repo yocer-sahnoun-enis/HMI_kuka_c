@@ -1,0 +1,405 @@
+﻿<Page
+    x:Class="HMI_kuka.Views.acceuilPage"
+    Style="{DynamicResource MahApps.Styles.Page}"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:properties="clr-namespace:HMI_kuka.Properties"
+    xmlns:local="clr-namespace:HMI_kuka.Views"
+    mc:Ignorable="d"
+    d:DesignHeight="800" d:DesignWidth="1200">
+
+    <Page.Resources>
+        <local:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <local:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+        <local:BooleanToConnexionConverter x:Key="BooleanToConnexionConverter"/>
+        <local:BooleanToColorConverter x:Key="BooleanToColorConverter"/>
+        <local:BooleanToNotificationStyleConverter x:Key="BooleanToNotificationStyleConverter"/>
+        <local:RobotModeToEnableConverter x:Key="RobotModeToEnableConverter"/>
+        <local:RobotModeToStartButtonEnableConverter x:Key="RobotModeToStartButtonEnableConverter"/>
+
+        <!-- Style moderne pour tous les boutons -->
+        <Style x:Key="ModernButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#4b6285"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Height" Value="55"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="Padding" Value="20,5"/>
+            <Setter Property="Margin" Value="10,5"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="12"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#6984a3"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#2c3f66"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Style pour boutons de contrôle (Start, Reset, Stop) -->
+        <Style x:Key="ControlButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
+            <Setter Property="Width" Value="500"/>
+            <Setter Property="Height" Value="100"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Margin" Value="0,8"/>
+        </Style>
+
+        <!-- Style pour boutons de popup -->
+        <Style x:Key="PopupButtonStyle" TargetType="Button" BasedOn="{StaticResource ModernButtonStyle}">
+            <Setter Property="Width" Value="180"/>
+            <Setter Property="Height" Value="60"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+        <!-- Style pour bouton de fermeture notification -->
+        <Style x:Key="CloseButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" 
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="20"
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#FF6666"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#CC0000"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NotificationSuccessStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FF4CAF50"/>
+            <Setter Property="BorderBrush" Value="#FF388E3C"/>
+        </Style>
+
+        <Style x:Key="NotificationErrorStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFF44336"/>
+            <Setter Property="BorderBrush" Value="#FFD32F2F"/>
+        </Style>
+
+        <PathGeometry x:Key="IconConnexion">
+            M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M7.07,18.28C7.5,17.38 10.12,16.5 12,16.5C13.88,16.5 16.5,17.38 16.93,18.28C15.57,19.36 13.86,20 12,20C10.14,20 8.43,19.36 7.07,18.28M18.36,16.83C16.93,15.09 13.46,14.5 12,14.5C10.54,14.5 7.07,15.09 5.64,16.83C4.62,15.5 4,13.82 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,13.82 19.38,15.5 18.36,16.83M12,6C10.06,6 8.5,7.56 8.5,9.5C8.5,11.44 10.06,13 12,13C13.94,13 15.5,11.44 15.5,9.5C15.5,7.56 13.94,6 12,6M12,11C11.17,11 10.5,10.33 10.5,9.5C10.5,8.67 11.17,8 12,8C12.83,8 13.5,8.67 13.5,9.5C13.5,10.33 12.83,11 12,11Z
+        </PathGeometry>
+
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Background="#444444" Height="90">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.2*"/>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="1.1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Vertical" Margin="15,5" VerticalAlignment="Center">
+                <TextBlock Text="Date/Heure" Foreground="#CCCCCC" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="DateHeureTextBlock" Text="{Binding DateHeureActuelle, StringFormat='{}{0:dd/MM/yyyy HH:mm:ss}'}" 
+                    Foreground="White" FontSize="24" HorizontalAlignment="Center" FontWeight="Medium"/>
+            </StackPanel>
+            <Rectangle Grid.Column="0" Width="3" Margin="0,10" VerticalAlignment="Stretch" Fill="#787878" HorizontalAlignment="Right" Opacity="0.8"/>
+
+
+            <StackPanel Grid.Column="1" Orientation="Vertical" Margin="15,5" VerticalAlignment="Center">
+                <TextBlock Text="Pièces traitées" Foreground="#CCCCCC" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="PiecesTraiteesTextBlock" Text="{Binding NombrePiecesTraitees, StringFormat='{}{0:00000}'}" 
+                    Foreground="White" FontSize="24" HorizontalAlignment="Center" FontWeight="Medium"/>
+            </StackPanel>
+            <Rectangle Grid.Column="1" Width="3" Margin="0,10" VerticalAlignment="Stretch" Fill="#787878" HorizontalAlignment="Right" Opacity="0.8"/>
+
+            <StackPanel Grid.Column="2" Orientation="Vertical" Margin="15,5" VerticalAlignment="Center">
+                <TextBlock Text="Temps de cycle" Foreground="#CCCCCC" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="TempsCycleTextBlock" Text="{Binding TempsCycle, StringFormat='{}{0:00.00}'}" 
+                    Foreground="White" FontSize="24" HorizontalAlignment="Center" FontWeight="Medium"/>
+            </StackPanel>
+            <Rectangle Grid.Column="2" Width="3" Margin="0,10" VerticalAlignment="Stretch" Fill="#787878" HorizontalAlignment="Right" Opacity="0.8"/>
+
+            <StackPanel Grid.Column="3" Orientation="Vertical" Margin="15,5" VerticalAlignment="Center">
+                <TextBlock Text="Cadence" Foreground="#CCCCCC" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="CadenceTextBlock" Text="{Binding ValeurCadence, StringFormat='{}{0:00000}'}" 
+                    Foreground="White" FontSize="24" HorizontalAlignment="Center" FontWeight="Medium"/>
+            </StackPanel>
+            <Rectangle Grid.Column="3" Width="3" Margin="0,10" VerticalAlignment="Stretch" Fill="#787878" HorizontalAlignment="Right" Opacity="0.8"/>
+
+            <StackPanel Grid.Column="4" Orientation="Vertical" Margin="15,5" VerticalAlignment="Center">
+                <TextBlock Text="Article" Foreground="#CCCCCC" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <TextBlock x:Name="ArticleActuelTextBlock" Text="{Binding ArticleActuel.Name, StringFormat='{}{0}', FallbackValue='--'}" 
+                    Foreground="White" FontSize="24" HorizontalAlignment="Center" FontWeight="Medium"
+                    TextTrimming="CharacterEllipsis" MaxWidth="200"/>
+            </StackPanel>
+            <Rectangle Grid.Column="4" Width="3" Margin="0,10" VerticalAlignment="Stretch" Fill="#787878" HorizontalAlignment="Right" Opacity="0.8"/>
+
+            <StackPanel Grid.Column="5"
+            Orientation="Horizontal"
+            Margin="15,5"
+            VerticalAlignment="Center">
+
+                <Path Data="{StaticResource IconConnexion}"
+                    Width="32"
+                    Height="32"
+                    Margin="0,0,10,0"
+                    VerticalAlignment="Center"
+                    Fill="White"/>
+
+                <!-- Bouton Connexion/Déconnexion moderne -->
+                <Button Command="{Binding CommandeConnexionDeconnexionToggle}"
+                    Style="{StaticResource ModernButtonStyle}"
+                    Background="{Binding EstConnecte, Converter={StaticResource BooleanToColorConverter}}"
+                    Foreground="White"
+                    Width="220"
+                    Height="65">
+                    <TextBlock Text="{Binding EstConnecte, Converter={StaticResource BooleanToConnexionConverter}}"
+                       VerticalAlignment="Center"/>
+                </Button>
+            </StackPanel>
+
+            <Rectangle Grid.Column="5" Width="3" Margin="0,10" VerticalAlignment="Stretch" Fill="#787878" HorizontalAlignment="Right" Opacity="0.8"/>
+
+            <StackPanel Grid.Column="6" Orientation="Vertical" Margin="15,5" VerticalAlignment="Center">
+                <TextBlock Text="État / Mode Robot" Foreground="#CCCCCC" FontSize="16" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding EtatRobot}" 
+                       Foreground="White" FontSize="24" FontWeight="Medium" Margin="0,0,5,0"/>
+                    <TextBlock Text=" | " Foreground="#787878" FontSize="24" FontWeight="Medium"/>
+                    <TextBlock Text="{Binding ModeRobot}" 
+                       Foreground="White" FontSize="24" FontWeight="Medium" Margin="5,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Rectangle Grid.Column="6" Width="3" Margin="0,10" VerticalAlignment="Stretch" Fill="#787878" HorizontalAlignment="Right" Opacity="0.8"/>
+
+            <Grid Grid.Column="7" Margin="15,5" VerticalAlignment="Center">
+                <Image Source="\Images\tunisie.png" 
+                    Stretch="Uniform" Width="75" Height="75"/>
+            </Grid>
+        </Grid>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="10">
+                <Image Source="\Images\sopaltec logo.png" Width="550" Margin="0,0" Height="350"/>
+
+                <StackPanel x:Name="PanneauControles" Margin="0,5" Visibility="Collapsed" HorizontalAlignment="Center">
+
+                    <Border Background="#F8F9FA" CornerRadius="12" Padding="25" Margin="0,0,0,5" 
+                            BorderBrush="#DEE2E6" BorderThickness="2" Width="450"
+                            IsEnabled="{Binding ModeRobot, Converter={StaticResource RobotModeToEnableConverter}}">
+
+                        <StackPanel>
+                            <TextBlock Text="Selectionner un article:" 
+                                    FontWeight="Bold" 
+                                    FontSize="20" Margin="0,0,0,20" 
+                                    HorizontalAlignment="Center"
+                                    Foreground="#2C3E50"/>
+
+                            <Grid HorizontalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="200"/>
+                                </Grid.ColumnDefinitions>
+
+                                <ComboBox x:Name="ArticleSelectionComboBox" 
+                                            Grid.Column="0"
+                                            Height="50" Margin="0,0,15,0"
+                                            ItemsSource="{Binding Articles}"
+                                            DisplayMemberPath="NumArticle"
+                                            SelectedValuePath="NumArticle"
+                                            SelectedItem="{Binding ArticleSelectionne, Mode=TwoWay}"
+                                            FontSize="16" Background="White"
+                                            BorderBrush="#CED4DA"
+                                            BorderThickness="1"
+                                            Padding="8"/>
+
+                                <!-- Bouton Valider moderne -->
+                                <Button Grid.Column="1"
+                                        Content="Valider" 
+                                        Height="50" 
+                                        FontSize="16" 
+                                        Foreground="White"
+                                        Command="{Binding CommandeValiderArticle}"
+                                        Style="{StaticResource ModernButtonStyle}"
+                                        Background="#28A745"
+                                        FontWeight="SemiBold"
+                                        IsEnabled="{Binding ModeRobot, Converter={StaticResource RobotModeToEnableConverter}}"/>
+                            </Grid>
+
+                            <Border Background="#E8F5E8" 
+                                    CornerRadius="10" Padding="20"     BorderBrush="#C8E6C9" 
+                                    BorderThickness="2"  Margin="0,20,0,0"
+                                    Visibility="{Binding ArticleActuel, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                <StackPanel>
+                                    <TextBlock Text="Article sélectionné:" 
+                                            FontWeight="SemiBold" 
+                                            FontSize="18"  Foreground="#2E7D32"
+                                            HorizontalAlignment="Center"
+                                            Margin="0,0,0,5"/>
+                                    <TextBlock Text="{Binding ArticleActuel.Name}" 
+                                            FontWeight="Bold" 
+                                            FontSize="24"  HorizontalAlignment="Center"
+                                            Foreground="#1B5E20"/>
+                                    <TextBlock Text="{Binding ArticleActuel.Quantity, StringFormat='Quantité: {0}'}" 
+                                            FontSize="18"  Foreground="#4CAF50" 
+                                            HorizontalAlignment="Center"
+                                            Margin="0,5,0,0"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Margin="0,20">
+                        <!-- Boutons de contrôle modernes -->
+                        <Button x:Name="BoutonStart" 
+                                Content="START" 
+                                Width="350"
+                                Height="80"
+                                Command="{Binding CommandeStart}"
+                                IsEnabled="{Binding ModeRobot, Converter={StaticResource RobotModeToStartButtonEnableConverter}}"
+                                Style="{StaticResource ControlButtonStyle}"
+                                Background="#4CAF50"/>
+
+                        <Button x:Name="BoutonReset" 
+                                Content="RESET" 
+                                Width="350"
+                                Height="80"
+                                Command="{Binding CommandeReset}"
+                                Style="{StaticResource ControlButtonStyle}"
+                                Background="#FF9800"/>
+
+                        <Button x:Name="BoutonStop" 
+                                Content="STOP" 
+                                Width="350"
+                                Height="80"
+                                Command="{Binding CommandeStop}"
+                                Style="{StaticResource ControlButtonStyle}"
+                                Background="#F44336"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <Image Grid.Column="1" Width="1050" Height="850"  Source="\Images\eberbage-removebg-preview.png" Stretch="Uniform" Margin="15,10,30,10"/>
+
+        </Grid>
+
+        <!-- Popup de connexion avec boutons modernes -->
+        <Border x:Name="PopupConnexion" 
+                Visibility="{Binding EstPopupOuvert, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Background="#CC000000" 
+                Grid.RowSpan="2">
+            <Border Background="White" Width="550" Height="500" VerticalAlignment="Center" HorizontalAlignment="Center"
+                    CornerRadius="12" Padding="30">
+                <StackPanel>
+                    <TextBlock Text="Connexion" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+                    <TextBlock Text="Matricule d'utilisateur:" Margin="0,10" FontSize="16"/>
+                    <TextBox x:Name="NomUtilisateurTextBox" Width="350" Margin="0,10" Height="45"
+                             Text="{Binding NomUtilisateur, UpdateSourceTrigger=PropertyChanged}" FontSize="16"/>
+
+                    <TextBlock Text="Mot de passe:" Margin="0,20" FontSize="16"/>
+                    <PasswordBox x:Name="MotDePassePasswordBox" Width="350" Margin="0,10" Height="45"
+                                 PasswordChanged="MotDePassePasswordBox_PasswordChanged" FontSize="16"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,40">
+                        <Button Content="Se connecter" 
+                                Command="{Binding CommandeConnexion}"
+                                Style="{StaticResource PopupButtonStyle}"
+                                Background="#0078D7" 
+                                Foreground="White"/>
+
+                        <Button Content="Annuler" 
+                                Command="{Binding CommandeFermerPopup}"
+                                Style="{StaticResource PopupButtonStyle}"
+                                Background="#666666" 
+                                Foreground="White"
+                                Margin="20,0,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Border>
+
+        <!-- Notification avec bouton de fermeture moderne -->
+        <Border x:Name="PopupNotification"
+                Visibility="{Binding EstNotificationOuverte, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Background="#444444"
+                Grid.RowSpan="2"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Center"
+                Margin="0,100,0,0">
+            <Border Style="{Binding EstNotificationSuccess, Converter={StaticResource BooleanToNotificationStyleConverter}}"
+                    Width="500" 
+                    Height="100" 
+                    CornerRadius="12"
+                    BorderThickness="2"
+                    Padding="15">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" 
+                               Text="{Binding MessageNotification}" 
+                               Foreground="White" 
+                               FontSize="18" 
+                               FontWeight="Bold"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap"/>
+
+                    <Button Grid.Column="1" 
+                            Content="✕" 
+                            Command="{Binding CommandeFermerNotification}"
+                            Style="{StaticResource CloseButtonStyle}"/>
+                </Grid>
+            </Border>
+        </Border>
+    </Grid>
+</Page>
