@@ -14,7 +14,6 @@ using System.Linq;
 using System.Net;
 using System.Printing;
 using System.Runtime.CompilerServices;
-using System.Threading;
 using System.Threading.Tasks;
 using Windows.Media.Protection.PlayReady;
 
