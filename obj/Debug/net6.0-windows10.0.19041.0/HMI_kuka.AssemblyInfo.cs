@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HMI_kuka")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+01c67946a30961f5bdda3d4bc674a582773b8613")]
 [assembly: System.Reflection.AssemblyProductAttribute("HMI_kuka")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HMI_kuka")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

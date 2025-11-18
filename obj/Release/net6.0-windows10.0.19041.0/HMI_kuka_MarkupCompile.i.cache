@@ -10,11 +10,11 @@ none
 false
 TRACE;RELEASE;NET;NET6_0;NETCOREAPP;WINDOWS;WINDOWS10_0_19041_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS10_0_19041_0_OR_GREATER;WINDOWS10_0_18362_0_OR_GREATER;WINDOWS10_0_17763_0_OR_GREATER;WINDOWS8_0_OR_GREATER;WINDOWS7_0_OR_GREATER
 C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\App.xaml
-132077325004
+14-1196673000
 
-471988353896
-2381980533578
-Styles\MetroWindow.xaml;Styles\TextBlock.xaml;Styles\_FontSizes.xaml;Styles\_Thickness.xaml;Views\accueilPage.xaml;Views\AlarmesPage.xaml;Views\gestionArticlesPage.xaml;Views\gestionUtilisateursPage.xaml;Views\MessageWindow.xaml;Views\QRcodePage.xaml;Views\ShellWindow.xaml;Views\ShutdownConfirmationWindow.xaml;Views\UnitesPage.xaml;
+48-1085587956
+23890578849
+Styles\MetroWindow.xaml;Styles\TextBlock.xaml;Styles\_FontSizes.xaml;Styles\_Thickness.xaml;Views\accueilPage.xaml;Views\AlarmesPage.xaml;Views\gestionArticlesPage.xaml;Views\gestionUtilisateursPage.xaml;Views\MessageWindow.xaml;Views\QRcodePage.xaml;Views\ResetConfirmationWindow.xaml;Views\ShellWindow.xaml;Views\ShutdownConfirmationWindow.xaml;Views\UnitesPage.xaml;
 
 True
 

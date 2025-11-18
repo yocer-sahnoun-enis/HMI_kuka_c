@@ -77,7 +77,8 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
         { RobotVariable.ModeEXT, "$EXT" },
         { RobotVariable.ModeT1, "$T1" },
         { RobotVariable.ModeT2, "$T2" },
-        { RobotVariable.CommandeStartStop, "StartStop_Cmd" },
+        { RobotVariable.Stop_robot, "Stop_Robot" },
+        { RobotVariable.EstStopee, "EstStopee" },   
         { RobotVariable.TableauDefauts, "defaut[,]" },
 
         { RobotVariable.MoveEnable,     "$MOVE_ENABLE" },
@@ -144,12 +145,12 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
     public async Task<TaskState> StartTask(string taskName, CancellationToken cancellationToken)
     {
         var timeout = TimeSpan.FromSeconds(5);
+
         try
         {
             bool drivesReady = await Get<bool>("$DRIVES_ON");
             string programState = await Get<string>("$PRO_STATE");
 
-            // Stop and cancel the current program if not free
             if (programState != "#P_FREE")
             {
                 ProgramControlResponse stopResponse = await StopAndCancelProgram();
@@ -158,19 +159,18 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
                     return TaskState.Failed;
                 }
             }
-            // Ensure drives are ready
+
             if (!drivesReady)
             {
-                // TODO: Add drives activation method
+                // TODO: Ajouter l'activation des axes
             }
 
             while (programState == "#P_FREE" && !cancellationToken.IsCancellationRequested)
             {
-                ProgramControlRequest selectRequest = new ProgramControlRequest(ProgramControl.Select, $"KRC:\\R1\\Program\\Action\\Operation\\06_Initialisation\\{taskName}");
-
-                if (!await _communicationLock.WaitAsync(timeout))  // Timeout of 5 seconds
+                ProgramControlRequest selectRequest = new ProgramControlRequest(ProgramControl.Select, $"KRC:\\R1\\Program\\Main\\{taskName}");
+                if (!await _communicationLock.WaitAsync(timeout))
                 {
-                    throw new TimeoutException("Failed to acquire lock within the timeout period (5 seconds).");
+                    throw new TimeoutException("Échec d'acquisition du lock en 5 secondes.");
                 }
 
                 try
@@ -179,7 +179,7 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
                 }
                 finally
                 {
-                    _communicationLock.Release();  // Ensure lock is released in case of error
+                    _communicationLock.Release();
                 }
 
                 await Task.Delay(1500, cancellationToken);
@@ -191,9 +191,9 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
             bool onpath = false;
             while ((!onpath && await Get<string>("$PRO_STATE") != "#P_END") && !cancellationToken.IsCancellationRequested)
             {
-                if (!await _communicationLock.WaitAsync(timeout))  // Timeout of 5 seconds
+                if (!await _communicationLock.WaitAsync(timeout))
                 {
-                    throw new TimeoutException("Failed to acquire lock within the timeout period (5 seconds).");
+                    throw new TimeoutException("Échec d'acquisition du lock en 5 secondes.");
                 }
 
                 try
@@ -202,11 +202,12 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
                 }
                 finally
                 {
-                    _communicationLock.Release();  // Ensure lock is released in case of error
+                    _communicationLock.Release();
                 }
 
                 onpath = await Get<bool>("$ON_PATH");
                 await Task.Delay(150, cancellationToken);
+
                 if (await Get<string>("$PRO_STATE") == "#P_FREE")
                 {
                     return TaskState.Completed;
@@ -216,9 +217,9 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
             bool programActive = true;
             while (programActive && !cancellationToken.IsCancellationRequested)
             {
-                if (!await _communicationLock.WaitAsync(timeout))  // Timeout of 5 seconds
+                if (!await _communicationLock.WaitAsync(timeout))
                 {
-                    throw new TimeoutException("Failed to acquire lock within the timeout period (5 seconds).");
+                    throw new TimeoutException("Échec d'acquisition du lock en 5 secondes.");
                 }
 
                 try
@@ -227,15 +228,14 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
                 }
                 finally
                 {
-                    _communicationLock.Release();  // Ensure lock is released in case of error
+                    _communicationLock.Release();
                 }
 
                 programActive = await Get<bool>("$PRO_ACT");
                 await Task.Delay(250, cancellationToken);
             }
 
-            //wait here while the program is still running on the robot side
-            while (programState != "#P_FREE" && programState != "#P_END" && !cancellationToken.IsCancellationRequested && programState != "#P_STOP")
+            while (programState != "#P_FREE" && programState != "#P_END" && programState != "#P_STOP" && !cancellationToken.IsCancellationRequested)
             {
                 programState = await Get<string>("$PRO_STATE");
                 await Task.Delay(150, cancellationToken);
@@ -243,27 +243,13 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
 
             if (await Get<bool>("$COLLISION"))
             {
-                throw new Exception("robot collision");
+                throw new Exception("Robot collision");
             }
 
-            ProgramControlRequest cancelRequest = new ProgramControlRequest(ProgramControl.Cancel, 1);
-            if (!await _communicationLock.WaitAsync(timeout))  // Timeout of 5 seconds
+            if (!cancellationToken.IsCancellationRequested)
             {
-                throw new TimeoutException("Failed to acquire lock within the timeout period (5 seconds).");
+                await StopAndCancelProgram();
             }
-
-            try
-            {
-                ProgramControlResponse controlResponse = await _client?.SendRequestAsync(cancelRequest) as ProgramControlResponse;
-            }
-            finally
-            {
-                _communicationLock.Release();  // Ensure lock is released
-            }
-
-            await StopAndCancelProgram();
-
-            //TaskState = TaskState.Completed;
 
             return TaskState.Completed;
         }
@@ -277,7 +263,7 @@ public class RobotCommunicationService : IRobotPrimitives, IDisposable
             await StopAndCancelProgram();
         }
     }
-
+   
     public async Task<ProgramControlResponse> StopAndCancelProgram()
     {
         ProgramControlRequest stopRequest = new ProgramControlRequest(ProgramControl.Stop, 1);

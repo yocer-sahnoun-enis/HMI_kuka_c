@@ -47,7 +47,7 @@ public enum RobotVariable
     ModeT1,           // Variable pour le modeT1
     ModeT2,           // Variable pour le modeT2    
 
-    CommandeStartStop,   // Variable BOOL unique pour le contrôle Start/Stop
+    Stop_robot,   // Variable BOOL unique pour le contrôle Start/Stop
     TableauDefauts,    //Tableau des défauts
 
     NombrePiecesTraitees,
@@ -61,7 +61,7 @@ public enum RobotVariable
     OnPath,              // $ON_PATH
     ProgramActive,       // $PRO_ACT
     CollisionDetected,   // $COLLISION
-
+    EstStopee,
 }
 
 

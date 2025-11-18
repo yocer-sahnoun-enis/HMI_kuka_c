@@ -12,6 +12,7 @@ using System.Windows.Input;
 namespace HMI_kuka.ViewModels;
 using System.Threading;
 using System.Threading.Tasks;
+using HMI_kuka.Views;
 using static RobotCommunicationService;
 
 
@@ -336,34 +337,94 @@ public partial class accueilViewModel : ObservableObject,
         return ArticleSelectionne != null;
     }
 
-    private async Task ExecuterStop()
-    {
-        try
-        {
-            bool success = await _robotService.WriteVariableAsync(RobotVariable.CommandeStartStop, "FALSE");
+    /* private async Task ExecuterStop()
+     {
+         try
+         {
+             // Envoyer la commande stop au robot
+             bool success = await _robotService.WriteVariableAsync(RobotVariable.CommandeStartStop, "FALSE");
 
-            if (success)
-            {
-                await _robotService.StopAndCancelProgram(); // ou StopAndCancelProgramAsync()
-                AfficherNotification("Production arrêtée.", true);
-            }
-            else
-            {
-                AfficherNotification("ÉCHEC de l'envoi de la commande STOP au robot.", false);
-            }
-        }
-        catch (Exception ex)
-        {
-            AfficherNotification($"Erreur lors de l'arrêt: {ex.Message}", false);
-        }
-    }
+             if (!success)
+             {
+                 AfficherNotification("ÉCHEC de l'envoi de la commande STOP au robot.", false);
+                 return;
+             }
+
+             // Attendre que le robot soit réellement stoppé
+             bool estStoppe = false;
+             while (!estStoppe)
+             {
+                 var result = await _robotService.ReadVariablesAsync(new[] { RobotVariable.EstStopee });
+                 if (result.TryGetValue(RobotVariable.EstStopee, out string value) &&
+                     value.Equals("true", StringComparison.OrdinalIgnoreCase))
+                 {
+                     estStoppe = true;
+                     break; // Robot stoppé
+                 }
+
+                 await Task.Delay(150); // petite pause avant la prochaine lecture
+             }
+
+             // Une fois le robot réellement stoppé, appeler StopAndCancelProgram
+             await _robotService.StopAndCancelProgram();
+
+             AfficherNotification("Production arrêtée.", true);
+         }
+         catch (Exception ex)
+         {
+             AfficherNotification($"Erreur lors de l'arrêt: {ex.Message}", false);
+         }
+     }*/
+
+
+    /* private async Task ExecuterStop()
+     {
+         try
+         {
+             bool success = await _robotService.WriteVariableAsync(RobotVariable.CommandeStartStop, "FALSE");
+
+             if (success)
+             {
+                 await _robotService.StopAndCancelProgram(); 
+                 AfficherNotification("Production arrêtée.", true);
+             }
+             else
+             {
+                 AfficherNotification("ÉCHEC de l'envoi de la commande STOP au robot.", false);
+             }
+         }
+         catch (Exception ex)
+         {
+             AfficherNotification($"Erreur lors de l'arrêt: {ex.Message}", false);
+         }
+     }*/
 
     private async void ExecuterReset()
     {
-        //NombrePiecesTraitees = 0;     
-        await _robotService.WriteVariableAsync(RobotVariable.NombrePiecesTraitees, "0");
-        AfficherNotification("Valeurs réinitialisées.", true);
+        var window = new HMI_kuka.Views.ResetConfirmationWindow
+        {
+            Owner = System.Windows.Application.Current.MainWindow
+        };
+
+        window.ShowDialog();
+
+        if (window.UserConfirmed)
+        {
+            await _robotService.WriteVariableAsync(RobotVariable.NombrePiecesTraitees, "0");
+            AfficherNotification("Compteur de pièces réinitialisé.", true);
+        }
+        else
+        {
+            AfficherNotification("Reset annulé.", false);
+        }
     }
+
+    /*  private async void ExecuterReset()
+      {
+          //NombrePiecesTraitees = 0;     
+          await _robotService.WriteVariableAsync(RobotVariable.NombrePiecesTraitees, "0");
+          AfficherNotification("Valeurs réinitialisées.", true);
+      }*/
 
     private void ExecuterDeconnexion()
     {
@@ -387,9 +448,41 @@ public partial class accueilViewModel : ObservableObject,
         _ = ExecuterStop();
     }
 
+    private async Task ExecuterStop()
+    {
+        try
+        {
+            if (!await _robotService.WriteVariableAsync(RobotVariable.Stop_robot, "TRUE"))
+            {
+                AfficherNotification("ÉCHEC de l'envoi de la commande STOP au robot.", false);
+                return;
+            }
+
+            while (true)
+            {
+                var result = await _robotService.ReadVariablesAsync(new[] { RobotVariable.EstStopee });
+                if (result.TryGetValue(RobotVariable.EstStopee, out string value) &&
+                    value.Equals("true", StringComparison.OrdinalIgnoreCase))
+                {
+                    break;
+                }
+                await Task.Delay(150);
+            }
+
+            await _robotService.StopAndCancelProgram();
+            AfficherNotification("Production arrêtée.", true);
+        }
+        catch (Exception ex)
+        {
+            AfficherNotification($"Erreur lors de l'arrêt: {ex.Message}", false);
+        }
+        await _robotService.WriteVariableAsync(RobotVariable.Stop_robot, "FALSE");
+
+    }
+
     private async Task ExecuterStart()
     {
-        bool success = await _robotService.WriteVariableAsync(RobotVariable.CommandeStartStop, "TRUE");
+        await _robotService.WriteVariableAsync(RobotVariable.Stop_robot, "FALSE");
         if (ArticleActuel == null)
         {
             AfficherNotification("Veuillez d’abord sélectionner un article.", false);
@@ -399,16 +492,15 @@ public partial class accueilViewModel : ObservableObject,
         using var cts = new CancellationTokenSource();
         CancellationToken token = cts.Token;
 
-        // 2. Nom du programme côté KUKA (sans .src)
-        const string programmeKuka = "nameKey";   // <-- changez si besoin
+        const string programmeKuka = "moduleauto";
 
         try
         {
-            // 3. Appel
+            await _robotService.WriteVariableAsync(RobotVariable.Stop_robot, "FALSE");
             TaskState resultat = await _robotService.StartTask(programmeKuka, token);
 
             if (resultat == TaskState.Completed)
-                AfficherNotification("Production démarrée avec succès.", true);
+                AfficherNotification("Prog s'arrête", true);
             else
                 AfficherNotification("Le programme robot s’est terminé en erreur.", false);
         }
@@ -421,6 +513,7 @@ public partial class accueilViewModel : ObservableObject,
             AfficherNotification($"Erreur démarrage : {ex.Message}", false);
         }
     }
+
 
     public void Receive(RobotCommunicationService.RobotConnectionChangeMessage message)
     {

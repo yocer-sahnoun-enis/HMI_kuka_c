@@ -122,3 +122,6 @@ C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\obj\Debug\net6.0-windows10.0.
 C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\obj\Debug\net6.0-windows10.0.19041.0\Views\MessageWindow.baml
 C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\obj\Debug\net6.0-windows10.0.19041.0\Views\ShutdownConfirmationWindow.baml
 C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\obj\Debug\net6.0-windows10.0.19041.0\Views\ShutdownConfirmationWindow.g.cs
+C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\obj\Debug\net6.0-windows10.0.19041.0\HMI_kuka.sourcelink.json
+C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\obj\Debug\net6.0-windows10.0.19041.0\Views\ResetConfirmationWindow.g.cs
+C:\Users\yocer\Desktop\ROBOTKUKA\HMI_kuka\HMI_kuka\obj\Debug\net6.0-windows10.0.19041.0\Views\ResetConfirmationWindow.baml
