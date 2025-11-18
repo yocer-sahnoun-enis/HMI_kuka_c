@@ -15,3 +15,4 @@ See [releases](https://github.com/microsoft/TemplateStudio/releases) and [milest
 Bugs and feature requests should be filed at https://aka.ms/templatestudio.
 # Desktop
 # HMI_kuka_c
+# HMI_kuka_c
